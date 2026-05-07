@@ -17,20 +17,25 @@ body{
     height:100vh;
     overflow:hidden;
     background:
-    radial-gradient(circle at top,#1a0026,#000);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-family:Arial, sans-serif;
+    radial-gradient(circle at top,#220033,#000);
+    font-family:Arial,sans-serif;
+}
+
+/* BACKGROUND GLOW */
+
+.bg-glow{
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#7b00ff55;
+    border-radius:50%;
+    filter:blur(120px);
+    top:-150px;
+    left:50%;
+    transform:translateX(-50%);
 }
 
 /* STARS */
-
-.stars{
-    position:absolute;
-    width:100%;
-    height:100%;
-}
 
 .star{
     position:absolute;
@@ -38,12 +43,16 @@ body{
     height:2px;
     background:white;
     border-radius:50%;
-    animation:blink 2s infinite;
+    animation:blink 2s infinite alternate;
 }
 
 @keyframes blink{
-    0%,100%{opacity:.2;}
-    50%{opacity:1;}
+    from{
+        opacity:.2;
+    }
+    to{
+        opacity:1;
+    }
 }
 
 /* MESSAGE */
@@ -51,25 +60,27 @@ body{
 .message{
     position:absolute;
     top:70px;
+    width:100%;
     text-align:center;
-    color:#fff;
-    z-index:5;
+    z-index:20;
     animation:floatText 4s ease-in-out infinite;
 }
 
 .message h1{
-    font-size:38px;
-    color:#ffb3ff;
+    font-size:42px;
+    color:#ffc8ff;
+
     text-shadow:
     0 0 10px #ff00ff,
     0 0 20px #ff00ff,
-    0 0 40px #ff00ff;
+    0 0 40px #ff00ff,
+    0 0 80px #ff00ff;
 }
 
 .message p{
-    margin-top:10px;
+    margin-top:12px;
+    color:#f3d9ff;
     font-size:18px;
-    color:#ffd6ff;
     letter-spacing:2px;
 }
 
@@ -77,6 +88,7 @@ body{
     0%,100%{
         transform:translateY(0px);
     }
+
     50%{
         transform:translateY(-10px);
     }
@@ -86,81 +98,147 @@ body{
 
 .garden{
     position:relative;
-    width:420px;
-    height:500px;
+    width:100%;
+    height:100%;
 }
 
 /* FLOWERS */
 
 .flower{
     position:absolute;
-    bottom:40px;
-    animation:sway 3s ease-in-out infinite alternate;
+    bottom:80px;
+    animation:sway 4s ease-in-out infinite alternate;
+}
+
+.flower:nth-child(2){
+    animation-duration:5s;
+}
+
+.flower:nth-child(3){
+    animation-duration:3.5s;
 }
 
 @keyframes sway{
     from{
-        transform:rotate(-3deg);
+        transform:rotate(-2deg);
     }
+
     to{
-        transform:rotate(3deg);
+        transform:rotate(2deg);
     }
 }
+
+/* STEM */
 
 .stem{
-    width:7px;
-    height:180px;
+    width:5px;
+    height:240px;
     margin:auto;
-    border-radius:20px;
-    background:linear-gradient(to top,#00ff66,#66ff99);
-    box-shadow:0 0 10px #00ff66;
+    border-radius:30px;
+
+    background:
+    linear-gradient(to top,#00ff73,#7dffaf);
+
+    box-shadow:
+    0 0 10px #00ff73,
+    0 0 20px #00ff73;
 }
 
-.petals{
+/* FLOWER TOP */
+
+.flower-top{
     position:relative;
-    width:100px;
-    height:100px;
+    width:90px;
+    height:90px;
     margin:auto;
-    margin-bottom:-20px;
-    animation:spin 10s linear infinite;
+    margin-bottom:-10px;
+
+    animation:
+    bloom 2s ease forwards,
+    spin 12s linear infinite;
 }
+
+/* BLOOM */
+
+@keyframes bloom{
+    from{
+        transform:scale(0);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* ROTATE */
 
 @keyframes spin{
     from{
-        transform:rotate(0deg);
+        rotate:0deg;
     }
+
     to{
-        transform:rotate(360deg);
+        rotate:360deg;
     }
 }
+
+/* PETALS */
 
 .petal{
     position:absolute;
-    width:45px;
-    height:45px;
-    background:#d966ff;
+    width:38px;
+    height:38px;
+
+    background:
+    radial-gradient(circle,#ffdcff,#c84dff);
+
     border-radius:50%;
+
     box-shadow:
-    0 0 10px #ff00ff,
-    0 0 20px #ff00ff;
+    0 0 12px #ff00ff,
+    0 0 25px #ff00ff,
+    0 0 45px #8a00ff;
 }
 
-.p1{ top:0; left:28px; }
-.p2{ top:28px; left:0; }
-.p3{ top:28px; right:0; }
-.p4{ bottom:0; left:28px; }
+.p1{
+    top:0;
+    left:26px;
+}
+
+.p2{
+    left:0;
+    top:26px;
+}
+
+.p3{
+    right:0;
+    top:26px;
+}
+
+.p4{
+    bottom:0;
+    left:26px;
+}
+
+/* CENTER */
 
 .center{
     position:absolute;
-    width:28px;
-    height:28px;
-    background:#fff;
+    width:22px;
+    height:22px;
     border-radius:50%;
-    top:36px;
-    left:36px;
+
+    background:white;
+
+    top:34px;
+    left:34px;
+
     box-shadow:
     0 0 10px white,
-    0 0 20px white;
+    0 0 20px white,
+    0 0 35px white;
 }
 
 /* LEAVES */
@@ -168,36 +246,45 @@ body{
 .leaf{
     position:absolute;
     width:50px;
-    height:25px;
-    background:#8a2be2;
+    height:20px;
+
+    background:
+    linear-gradient(to right,#5300a8,#b84dff);
+
     border-radius:50px 0;
-    box-shadow:0 0 10px #a020f0;
+
+    box-shadow:
+    0 0 10px #a020f0;
 }
 
 .l1{
     left:-35px;
-    top:120px;
+    top:130px;
     transform:rotate(-35deg);
 }
 
 .l2{
     right:-35px;
-    top:90px;
+    top:100px;
     transform:rotate(145deg);
 }
 
-/* GLOW */
+/* PURPLE BUSH */
 
-.glow{
+.bush{
     position:absolute;
-    width:150px;
-    height:150px;
-    background:#a100ff55;
+    bottom:35px;
+    width:90px;
+    height:60px;
+
+    background:#5b0099;
     border-radius:50%;
-    filter:blur(40px);
-    z-index:-1;
-    top:-20px;
-    left:-25px;
+
+    filter:blur(2px);
+
+    box-shadow:
+    0 0 20px #8000ff,
+    0 0 40px #8000ff;
 }
 
 /* GRASS */
@@ -205,28 +292,54 @@ body{
 .grass{
     position:absolute;
     bottom:0;
-    width:6px;
-    border-radius:20px;
-    background:#00ff66;
-    box-shadow:0 0 10px #00ff66;
+    width:5px;
+    border-radius:30px;
+
+    background:#00ff73;
+
+    box-shadow:
+    0 0 12px #00ff73;
 }
 
-.g1{height:120px; left:10px; transform:rotate(-12deg);}
-.g2{height:80px; left:60px; transform:rotate(10deg);}
-.g3{height:100px; left:120px; transform:rotate(-5deg);}
-.g4{height:140px; right:100px; transform:rotate(8deg);}
-.g5{height:90px; right:40px; transform:rotate(-15deg);}
-.g6{height:110px; right:0px; transform:rotate(10deg);}
+.g1{
+    height:140px;
+    left:5%;
+    transform:rotate(-10deg);
+}
 
-/* PARTICLES */
+.g2{
+    height:100px;
+    left:12%;
+    transform:rotate(12deg);
+}
 
-.particle{
+.g3{
+    height:120px;
+    right:10%;
+    transform:rotate(-10deg);
+}
+
+.g4{
+    height:90px;
+    right:5%;
+    transform:rotate(8deg);
+}
+
+/* FLOATING PARTICLES */
+
+.spark{
     position:absolute;
     width:4px;
     height:4px;
+
+    background:#fff;
+
     border-radius:50%;
-    background:#ffccff;
-    box-shadow:0 0 10px #ff99ff;
+
+    box-shadow:
+    0 0 10px #ffb3ff,
+    0 0 20px #ffb3ff;
+
     animation:float 6s linear infinite;
 }
 
@@ -235,8 +348,38 @@ body{
         transform:translateY(0px);
         opacity:1;
     }
+
     to{
         transform:translateY(-500px);
+        opacity:0;
+    }
+}
+
+/* HEARTS */
+
+.heart{
+    position:absolute;
+    color:#ff66ff;
+    font-size:18px;
+
+    animation:
+    floatHeart 8s linear infinite;
+}
+
+@keyframes floatHeart{
+    from{
+        transform:
+        translateY(0px)
+        scale(.8);
+
+        opacity:1;
+    }
+
+    to{
+        transform:
+        translateY(-700px)
+        scale(1.5);
+
         opacity:0;
     }
 }
@@ -246,26 +389,28 @@ body{
 
 <body>
 
-<div class="stars">
-    <div class="star" style="top:10%;left:20%;"></div>
-    <div class="star" style="top:30%;left:70%;"></div>
-    <div class="star" style="top:60%;left:10%;"></div>
-    <div class="star" style="top:20%;left:90%;"></div>
-    <div class="star" style="top:80%;left:50%;"></div>
-</div>
+<div class="bg-glow"></div>
 
+<!-- STARS -->
+<div class="star" style="top:10%;left:20%;"></div>
+<div class="star" style="top:30%;left:80%;"></div>
+<div class="star" style="top:70%;left:10%;"></div>
+<div class="star" style="top:20%;left:60%;"></div>
+<div class="star" style="top:50%;left:90%;"></div>
+
+<!-- MESSAGE -->
 <div class="message">
     <h1>Happy 4th Monthsary Mahal 💜</h1>
-    <p>Thank you for staying with me ✨</p>
+    <p>Thank you for loving me every single day ✨</p>
 </div>
 
+<!-- GARDEN -->
 <div class="garden">
 
     <!-- FLOWER 1 -->
-    <div class="flower" style="left:20px;">
-        <div class="glow"></div>
+    <div class="flower" style="left:28%;">
 
-        <div class="petals">
+        <div class="flower-top">
             <div class="petal p1"></div>
             <div class="petal p2"></div>
             <div class="petal p3"></div>
@@ -277,13 +422,18 @@ body{
 
         <div class="leaf l1"></div>
         <div class="leaf l2"></div>
+
+        <div class="bush"></div>
+
     </div>
 
     <!-- FLOWER 2 -->
-    <div class="flower" style="left:150px; bottom:10px; transform:scale(.9);">
-        <div class="glow"></div>
+    <div class="flower"
+    style="left:45%;
+    bottom:50px;
+    transform:scale(1.1);">
 
-        <div class="petals">
+        <div class="flower-top">
             <div class="petal p1"></div>
             <div class="petal p2"></div>
             <div class="petal p3"></div>
@@ -295,13 +445,15 @@ body{
 
         <div class="leaf l1"></div>
         <div class="leaf l2"></div>
+
+        <div class="bush"></div>
+
     </div>
 
     <!-- FLOWER 3 -->
-    <div class="flower" style="right:10px;">
-        <div class="glow"></div>
+    <div class="flower" style="right:25%;">
 
-        <div class="petals">
+        <div class="flower-top">
             <div class="petal p1"></div>
             <div class="petal p2"></div>
             <div class="petal p3"></div>
@@ -313,6 +465,9 @@ body{
 
         <div class="leaf l1"></div>
         <div class="leaf l2"></div>
+
+        <div class="bush"></div>
+
     </div>
 
     <!-- GRASS -->
@@ -320,14 +475,17 @@ body{
     <div class="grass g2"></div>
     <div class="grass g3"></div>
     <div class="grass g4"></div>
-    <div class="grass g5"></div>
-    <div class="grass g6"></div>
 
-    <!-- PARTICLES -->
-    <div class="particle" style="left:20%; bottom:0%; animation-delay:0s;"></div>
-    <div class="particle" style="left:40%; bottom:0%; animation-delay:2s;"></div>
-    <div class="particle" style="left:60%; bottom:0%; animation-delay:1s;"></div>
-    <div class="particle" style="left:80%; bottom:0%; animation-delay:3s;"></div>
+    <!-- SPARKS -->
+    <div class="spark" style="left:20%; bottom:0%; animation-delay:0s;"></div>
+    <div class="spark" style="left:40%; bottom:0%; animation-delay:2s;"></div>
+    <div class="spark" style="left:60%; bottom:0%; animation-delay:1s;"></div>
+    <div class="spark" style="left:80%; bottom:0%; animation-delay:3s;"></div>
+
+    <!-- HEARTS -->
+    <div class="heart" style="left:25%; bottom:0%; animation-delay:0s;">💜</div>
+    <div class="heart" style="left:50%; bottom:0%; animation-delay:3s;">💜</div>
+    <div class="heart" style="left:75%; bottom:0%; animation-delay:5s;">💜</div>
 
 </div>
 
